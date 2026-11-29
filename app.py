@@ -1,7 +1,6 @@
 """Streamlit entry point for the read-only Sankalp workbench."""
 import os
 from pathlib import Path
-from typing import Any
 
 import pandas as pd
 import streamlit as st
@@ -28,14 +27,15 @@ def _openrouter_api_key() -> str | None:
 
 
 @st.cache_resource
-def _load_workbench() -> tuple[DataStore, Any]:
+def _load_store(source_signature: tuple[tuple[str, int | None, int | None], ...]) -> DataStore:
     store = DataStore(BASE_DIR / "data")
     store.load()
-    graph = build_graph(store, build_chat_model(_openrouter_api_key()))
-    return store, graph
+    return store
 
 
-store, graph = _load_workbench()
+data_dir = BASE_DIR / "data"
+store = _load_store(DataStore(data_dir).source_signature())
+graph = build_graph(store, build_chat_model(_openrouter_api_key()))
 summary = store.summary()
 datasets = summary["datasets"]
 missing_files = [item["file"] for item in datasets.values() if not item["present"]]

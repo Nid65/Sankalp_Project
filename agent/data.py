@@ -28,6 +28,17 @@ class DataStore:
         self.tables: dict[str, pd.DataFrame] = {}
         self.loaded = False
 
+    def source_signature(self) -> tuple[tuple[str, int | None, int | None], ...]:
+        signature = []
+        for filename in FILES.values():
+            try:
+                file_stat = (self.data_dir / filename).stat()
+            except FileNotFoundError:
+                signature.append((filename, None, None))
+            else:
+                signature.append((filename, file_stat.st_mtime_ns, file_stat.st_size))
+        return tuple(signature)
+
     def load(self):
         for key, filename in FILES.items():
             path = self.data_dir / filename
