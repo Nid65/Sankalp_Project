@@ -1,0 +1,7 @@
+case_id,case_type,input,expected_status,source_reference,review_status
+CHK001,NE claim window,Claim 90 days before expiry,within_window,CO-POL-014 §5.2 p.3,needs hand-review
+CHK002,NE claim window,Claim 91 days before expiry,outside_window,CO-POL-014 §5.2 p.3,needs hand-review
+CHK003,Expired claim window,Claim 90 days after expiry,within_window,CO-POL-014 §5.2 p.3,needs hand-review
+CHK004,Credit note SLA,31 calendar days since receipt,overdue,CO-POL-014 §5.6 p.4,needs hand-review
+CHK005,FOC cap,FOC 3.69 percent,above_cap,CO-POL-014 §4.4 p.2,needs hand-review
+CHK006,RSL,Missing manufacture date,needs_human,CO-POL-014 §7.1 p.4,needs hand-review
