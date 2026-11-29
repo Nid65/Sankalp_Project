@@ -395,11 +395,25 @@ For each opportunity:
 - No automated claim approval, rejection, credit note, transfer, allocation change or write-off.
 - No annual savings claim. The QBR figures are baselines, not proven recoverable savings.
 
+## Run with Streamlit
+
+Install dependencies and launch the app locally:
+
+```powershell
+uv sync
+uv run streamlit run app.py
+```
+
+In Streamlit Community Cloud, select `app.py` as the app entry point. Add the seven
+source CSVs under `data/` to load the training records; the CSVs are intentionally
+excluded from this repository. To enable optional assistant Q&A, add
+`OPENROUTER_API_KEY` under the app's Streamlit secrets.
+
 ## Project structure
 
 ```text
 your-repo/
-  app.py                 # API routes only
+  app.py                 # Streamlit UI
   config.py              # policy values + page/clause references
   agent/
     __init__.py
@@ -410,14 +424,10 @@ your-repo/
     graph.py             # LangGraph state, nodes, edges
     prompts.py            # all prompts in one place
   data/                  # copy 7 original CSVs here
-  public/
-    index.html
-    app.js
-    style.css
   tests/
     test_rules.py
     test_tools.py
-    test_api.py
+    test_streamlit_app.py
   checks/
     check_set.csv
     run_checks.py

@@ -2,8 +2,8 @@
 import os
 from langchain_openai import ChatOpenAI
 
-def build_chat_model():
-    key = os.getenv("OPENROUTER_API_KEY")
+def build_chat_model(api_key: str | None = None):
+    key = api_key or os.getenv("OPENROUTER_API_KEY")
     if not key:
         return None
     return ChatOpenAI(

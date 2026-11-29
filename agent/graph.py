@@ -18,9 +18,10 @@ def build_graph(store, model):
 
     def answer_node(state):
         if model is None:
-            return {"answer": ("LLM is not configured. Use the deterministic Inventory Risks, "
-                               "Claim Lookup and Summary endpoints. Add OPENROUTER_API_KEY to .env "
-                               "to enable natural-language Q&A."), "evidence": []}
+            return {"answer": ("LLM is not configured. Use the Inventory Expiry Queue, "
+                               "Exact Claim Lookup and Dataset Status sections. Add "
+                               "OPENROUTER_API_KEY to Streamlit secrets to enable Q&A."),
+                    "evidence": []}
         from langgraph.prebuilt import create_react_agent
         agent = create_react_agent(model, tools, prompt=SYSTEM_PROMPT)
         result = agent.invoke({"messages": [HumanMessage(content=state["question"])]})
